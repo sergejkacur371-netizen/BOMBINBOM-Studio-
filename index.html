@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOMBINBOM Studio — Агентство «Художники»</title>
+    <meta name="description" content="BOMBINBOM Studio: услуги по оформлению витрин, авторекламе, брендированию спецтехники и изготовлению рекламных наклеек. Смотрите наши проекты и заказывайте дизайн у агентства «Художники».">
+    <meta name="keywords" content="BOMBINBOM Studio, агентство Художники, рекламные наклейки, автореклама, оформление витрин, брендирование спецтехники, изготовление баннеров">
+    <meta name="yandex-verification" content="6f029e12aa3f72a5" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg-light: #e8f5e9;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: var(--primary); 
+            background-color: #f1f8f0;
+            line-height: 1.6; 
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(39, 174, 96, 0.15);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 24px; color: var(--accent); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .hero { padding: 100px 0; text-align: center; }
+        .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.2; margin-bottom: 20px; color: var(--primary); }
+        .hero p { font-size: 18px; color: #555; max-width: 600px; margin: 0 auto 40px; }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+        .btn:hover { transform: translateY(-2px); background-color: #219150; }
+
+        section { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background: var(--accent); margin: 15px auto 0; border-radius: 2px;
+        }
+
+        .works-grid, .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .work-card, .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .work-card:hover, .service-card:hover { transform: translateY(-8px); }
+        .work-card img {
+            width: 100%; height: 220px; object-fit: cover;
+            border-radius: 12px; margin-bottom: 20px; background-color: #eee;
+        }
+
+        /* Блоки WB и Авито */
+        .promo-section {
+            padding: 60px 0;
+            background: #fff;
+            text-align: center;
+        }
+        .badge {
+            display: inline-flex; align-items: center; gap: 12px;
+            background: var(--bg-light); padding: 16px 32px;
+            border-radius: 50px; box-shadow: var(--shadow);
+            border: 1px solid #c8e6c9;
+        }
+        .badge.avito { background: #fff; border: 1px solid #ddd; }
+        .text-promo { font-size: 16px; color: var(--primary); font-weight: 500; }
+        .icon-avito { color: #FF5722; font-weight: bold; }
+
+        #reviews { background-color: var(--bg-light); }
+        .review-single-wrapper { max-width: 700px; margin: 0 auto; }
+        .review-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid #c8e6c9;
+        }
+        .review-img-wrapper {
+            width: 100%; height: 240px; margin-bottom: 25px;
+            overflow: hidden; border-radius: 14px;
+            background: #eee; display: flex; align-items: center; justify-content: center;
+        }
+        .review-img-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+        .review-card:hover .review-img-wrapper img { transform: scale(1.05); }
+        .stars { color: #f1c40f; font-size: 20px; margin-bottom: 15px; }
+
+        .contact-info { text-align: center; margin-bottom: 40px; }
+        .contact-item span { display: block; font-size: 17px; margin-bottom: 10px; color: var(--primary); }
+        .map-wrapper { 
+            width: 100%; max-width: 900px; margin: 0 auto; 
+            border-radius: var(--radius); overflow: hidden; 
+            box-shadow: var(--shadow); border: 1px solid #c8e6c9; 
+        }
+        .map-container iframe { width: 100%; height: 450px; border: 0; }
+
+        footer { background: #1a252f; color: #bdc3c7; padding: 40px 0; text-align: center; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px; }
+            .badge, .badge.avito { flex-direction: column; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">BOMBINBOM Studio</a>
+                <ul class="nav-links">
+                    <li><a href="#services">Что мы предлагаем</a></li>
+                    <li><a href="#works">Наши проекты</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Делаем рекламу,<br>которую замечают</h1>
+            <p>BOMBINBOM Studio (агентство «Художники»). Свежий взгляд на дизайн — как глоток воздуха.</p>
+            <a href="#contacts" class="btn">Обсудить проект</a>
+        </div>
+    </section>
+
+    <!-- Wildberries -->
+    <section class="promo-section">
+        <div class="container">
+            <h2 style="font-size: 32px; color: var(--primary); margin-bottom: 15px;">Наклейки для авто — в нашем магазине</h2>
+            <p style="color: #666; margin-bottom: 30px; max-width: 600px; margin: 0 auto;">
+                Покупайте готовые наклейки на Wildberries: большой выбор, понятные фото и отзывы.
+            </p>
+            <a href="https://www.wildberries.ru/seller/250110790" target="_blank" rel="noopener noreferrer" class="badge">
+                <span class="text-promo">Наши товары на Wildberries →</span>
+                <span class="btn" style="padding: 8px 24px; font-size: 14px;">Перейти</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Авито -->
+    <section class="promo-section" style="background: #f9f9f9;">
+        <div class="container">
+            <h2 style="font-size: 32px; color: var(--primary); margin-bottom: 15px;">Услуги на Авито</h2>
+            <p style="color: #666; margin-bottom: 30px; max-width: 600px; margin: 0 auto;">
+                Изготовление баннеров, вывесок и брендирование — смотрите актуальные предложения и цены.
+            </p>
+            <a href="https://www.avito.ru/irkutsk/predlozheniya_uslug/izgotovlenie_bannerov_4191779450?utm_campaign=native&utm_medium=item_page_android&utm_source=soc_sharing_seller" target="_blank" rel="noopener noreferrer" class="badge avito">
+                <span class="icon-avito">���n>
+                <span class="text-promo">Посмотреть услуги на Авито →</span>
+                <span class="btn" style="padding: 8px 24px; font-size: 14px;">Подробнее</span>
+            </a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Что мы предлагаем</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Рекламные наклейки</h3>
+                    <p style="color: #555; margin-top: 10px;">От простых стикеров до сложных полноцветных плёнок.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Баннеры и вывески</h3>
+                    <p style="color: #555; margin-top: 10px;">Создаём конструкции, которые привлекают внимание.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Рисунки на авто</h3>
+                    <p style="color: #555; margin-top: 10px;">Превратим машину в арт‑объект.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="works">
+        <div class="container">
+            <h2 class="section-title">Наши проекты</h2>
+            <div class="works-grid">
+                <div class="work-card">
+                    <img src="к.jpg" alt="Витрина" onerror="this.src='https://via.placeholder.com/400x220?text=Витрина'">
+                    <h3>Оформление витрины</h3>
+                    <p style="color: #555; font-size: 14px; margin-top: 10px;">Яркий дизайн, который увеличивает поток клиентов в магазин.</p>
+                </div>
+                <div class="work-card">
+                    <img src="v.jpg" alt="Автореклама" onerror="this.src='https://via.placeholder.com/400x220?text=Авто'">
+                    <h3>Автореклама</h3>
+                    <p style="color: #555; font-size: 14px; margin-top: 10px;">Наклейки на авто, которые видно издалека.</p>
+                </div>
+                <div class="work-card">
+                    <img src="s.jpg" alt="Спецтехника" onerror="this.src='https://via.placeholder.com/400x220?text=Спецтехника'">
+                    <h3>Брендирование спецтехники</h3>
+                    <p style="color: #555; font-size: 14px; margin-top: 10px;">Ливрея для экскаватора, устойчивая к грязи и погоде.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <div class="container">
+            <h2 class="section-title">Что говорят клиенты</h2>
+            <div class="review-single-wrapper">
+                <div class="review-card">
+                    <div class="review-img-wrapper">
+                        <img src="review-viktoria.jpg" alt="Виктория" onerror="this.src='https://via.placeholder.com/350x240?text=Виктория'">
+                    </div>
+                    <div class="review-author">Виктория</div>
+                    <div class="review-meta">
+                        <span>10 марта</span> · <span>Арендодатель</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text" style="font-weight: 600; color: var(--primary); line-height: 1.5;">
+                        Всё отлично! Рекомендую! Чувствуется, что ребята вкладывают душу.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <p style="text-align:center; color: #666; margin-bottom:40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Мы работаем честно: без скрытых платежей и непонятных терминов.
+            </p>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞 <b>8 (950) 390-10-01</b></span>
+                </div>
+                <div class="contact-item">
+                    <span>✉️ <b>subbotin_2020@list.ru</b></span>
+                </div>
+                <div class="contact-item">
+                    <span>📍 <b>Иркутск, ул. Розы Люксембург, 202</b></span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="tel:+79503901001" class="btn">Позвонить сейчас</a>
+            </div>
+
+            <div class="map-wrapper" style="margin-top: 50px;">
+                <div class="map-container">
+                    <!-- Карта Google Maps -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2939.59!2d104.2967!3d52.2900!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5e4a5e4a5e4a5e4a%3A0x5e4a5e4a5e4a5e4a!2z0JrRgNCw0YHQutCw0L0g0LIuINCg0L7RgdC80L7QttC90L4g0YPQuy4gMjAyLCDQnNC-0YHQutC-0LLRgdC60LDRjywg0JjQvtC90L7QstC-0YDQsA!5e0!3m2!1sru!2sru!4v1620000000000!5m2!1sru!2sru" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
